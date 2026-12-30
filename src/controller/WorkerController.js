@@ -20,10 +20,9 @@ export class WorkerController {
     }
 
     setupCallbacks() {
-        this.#events.onTrainModel(() => {
+        this.#events.onTrainModel((users) => {
             this.#alreadyTrained = false;
-            // Clique no botão: sempre treina de novo, ignorando o modelo salvo.
-            this.triggerTrain({ force: true });
+            this.triggerTrain(users);
         });
         this.#events.onTrainingComplete(() => {
             this.#alreadyTrained = true;
@@ -38,7 +37,6 @@ export class WorkerController {
         const eventsToIgnoreLogs = [
             workerEvents.progressUpdate,
             workerEvents.trainingLog,
-            workerEvents.tfVisData,
             workerEvents.tfVisLogs,
             workerEvents.trainingComplete,
         ];
@@ -54,11 +52,6 @@ export class WorkerController {
                 this.#events.dispatchTrainingComplete(event.data);
             }
 
-            // Handle tfvis data from the worker for initial visualization
-            if (event.data.type === workerEvents.tfVisData) {
-                this.#events.dispatchTFVisorData(event.data.data);
-            }
-
             // Handle tfvis recommendation data
             if (event.data.type === workerEvents.trainingLog) {
                 this.#events.dispatchTFVisLogs(event.data);
@@ -69,8 +62,8 @@ export class WorkerController {
         };
     }
 
-    triggerTrain({ force = false } = {}) {
-        this.#worker.postMessage({ action: workerEvents.trainModel, force });
+    triggerTrain(users) {
+        this.#worker.postMessage({ action: workerEvents.trainModel, users });
     }
 
     triggerRecommend(user) {

@@ -14,6 +14,5 @@ export class TFVisorController {
     setupCallbacks() {
         this.#events.onTrainModel(() => this.#tfVisorView.resetDashboard());
         this.#events.onTFVisLogs((log) => this.#tfVisorView.handleTrainingLog(log));
-        this.#events.onTFVisorData((data) => this.#tfVisorView.renderData(data));
     }
 }

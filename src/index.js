@@ -20,8 +20,7 @@ const userView = new UserView();
 const productView = new ProductView();
 const modelView = new ModelView();
 const tfVisorView = new TFVisorView();
-// Os parâmetros da URL (backend, algoritmo, retreinar) seguem para o worker.
-const mlWorker = new Worker(`/src/workers/modelTrainingWorker.js${location.search}`, {
+const mlWorker = new Worker("/src/workers/modelTrainingWorker.js", {
     type: "module",
 });
 
@@ -31,8 +30,8 @@ const w = WorkerController.init({
     events: Events,
 });
 
-await userService.getDefaultUsers();
-w.triggerTrain();
+const users = await userService.getDefaultUsers();
+w.triggerTrain(users);
 
 ModelController.init({
     modelView,

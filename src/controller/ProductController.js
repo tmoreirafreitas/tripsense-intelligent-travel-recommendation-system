@@ -1,5 +1,3 @@
-import { buildContext, isEligible } from "../ml/constraints.js";
-
 const PAGE_SIZE = 40;
 
 export class ProductController {
@@ -35,18 +33,14 @@ export class ProductController {
         this.#events.onRecommendationsReady(({ user, recommendations }) => {
             // Descarta resposta atrasada de um viajante que não está mais selecionado.
             if (user.id !== this.#currentUser?.id) return;
-            this.#productView.render(recommendations, false);
+            this.#productView.render(recommendations.slice(0, PAGE_SIZE), false);
         });
     }
 
-    /** Sem viajante: início do catálogo. Com viajante: só o que atende às restrições. */
     async renderCatalog(user) {
         await this.#productView.ready;
         const experiences = await this.#productService.getProducts();
-        const eligible = user?.group
-            ? experiences.filter((e) => isEligible(e, buildContext(user, { month: new Date().getMonth() + 1 })))
-            : experiences;
-        this.#productView.render(eligible.slice(0, PAGE_SIZE), !user);
+        this.#productView.render(experiences.slice(0, PAGE_SIZE), !user);
     }
 
     async handleBooking(product) {
