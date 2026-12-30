@@ -16,7 +16,6 @@ Opções: `--seed`, `--experiences`, `--travelers`, `--interactions`.
 | `interactions.json` | 20.000 avaliações (cerca de 17 MB) |
 | `demo-travelers.json` | 20 perfis exibidos na interface, com histórico recente |
 | `manifest.json` | semente, versão, contagens, distribuições e casos especiais |
-| `evaluation.json` | saída de `npm run evaluate`, lida pelo painel tfjs-vis |
 
 ## Estrutura
 
@@ -42,13 +41,18 @@ A nota geral **não** é a média dos critérios: combina os critérios com peso
 finalidade, o interesse pela categoria, a adequação à finalidade, preço, dificuldade, um gosto
 oculto, a severidade do avaliador e ruído.
 
+## O que o modelo usa
+
+A rede usa só preço, idade, categoria, cidade e quem fez o quê. Notas, justificativas e
+restrições ficam nos dados, mas não entram no treino nem filtram as recomendações.
+
 ## Restrições obrigatórias
 
-Orçamento, cadeira de rodas, crianças (inclusive idade mínima), capacidade, mês disponível e
-data de lançamento. Elas excluem; todo o resto apenas pontua.
+O gerador respeita estas restrições ao criar as interações: orçamento, cadeira de rodas, crianças (inclusive idade mínima), capacidade, mês disponível e
+data de lançamento.
 
 ## Vieses introduzidos de propósito
 
 - A escolha da experiência depende de popularidade e afinidade (viés de seleção).
 - A popularidade é sorteada independentemente da qualidade.
-- Há viajantes e experiências sem histórico no treino (cold start) e preferências conflitantes.
+- Há viajantes e experiências sem histórico (cold start) e preferências conflitantes.

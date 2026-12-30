@@ -1,213 +1,350 @@
 import "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js";
-import "https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-backend-webgpu@4.22.0/dist/tf-backend-webgpu.min.js";
 import { workerEvents } from "../events/constants.js";
-import { selectBackend, BROWSER_ORDER } from "../ml/backend.js";
-import { configFor } from "../ml/config.js";
-import { prepare, trainModels, ALGORITHMS } from "../ml/pipeline.js";
-import { Popularity } from "../ml/models/popularity.js";
-import { ContentBased } from "../ml/models/content.js";
-import { Collaborative } from "../ml/models/collaborative.js";
-import { Contextual } from "../ml/models/contextual.js";
-import { Hybrid } from "../ml/models/hybrid.js";
-import { evaluateRatings, rankCandidates } from "../ml/evaluate.js";
-import { buildContext } from "../ml/constraints.js";
-import { saveModels, loadState, loadContextualModel } from "../ml/storage.js";
-
-console.log("Model training worker initialized");
-
-// Opções vindas da URL da página, ex.: ?backend=cpu&algoritmo=hibrida&retreinar
-const params = new URLSearchParams(self.location.search);
-const requestedBackend = params.get("backend") ?? undefined;
-const algorithm = ALGORITHMS.includes(params.get("algoritmo")) ? params.get("algoritmo") : "contextual";
-const RECOMMENDATION_LIMIT = 40;
 
 let _globalCtx = {};
-let environment = null;
-let dataset = null;
-let training = false;
+let _model = null;
 
-const fetchJson = async (path) => {
-    const response = await fetch(path);
-    if (!response.ok) throw new Error(`Falha ao carregar ${path}: ${response.status}`);
-    return response.json();
+// Peso de cada característica na recomendação.
+const WEIGHTS = {
+    category: 0.4,
+    city: 0.3,
+    price: 0.2,
+    age: 0.1,
+    interest: 0.4,
 };
 
-async function loadDataset() {
-    if (dataset) return dataset;
-    const [experiences, travelers, interactions, manifest] = await Promise.all(
-        ["experiences", "travelers", "interactions", "manifest"].map((f) => fetchJson(`/data/${f}.json`))
+// Comparar 2.000 viajantes com 800 experiências daria 1,6 milhão de pares,
+// pesado demais para o navegador. Por isso o treino usa uma amostra.
+const TRAINING_USERS = 200;
+const NEGATIVES_PER_PURCHASE = 4;
+
+// Leva preço e idade para o intervalo 0–1: (valor - min) / (max - min)
+const normalize = (value, min, max) => (value - min) / (max - min || 1);
+
+const fetchJson = async (path) => (await fetch(path)).json();
+
+/** Base de treino: viajantes com as experiências que fizeram. */
+async function loadTrainingUsers(experiences, currentUsers) {
+    const [travelers, interactions] = await Promise.all([
+        fetchJson("/data/travelers.json"),
+        fetchJson("/data/interactions.json"),
+    ]);
+    const experienceById = new Map(experiences.map((e) => [e.id, e]));
+
+    const users = new Map(
+        travelers
+            .slice(0, TRAINING_USERS)
+            .map((t) => [
+                t.id,
+                { id: t.id, age: t.age, interests: t.interests, purchases: [] },
+            ])
     );
-    dataset = { experiences, travelers, interactions, manifest };
-    return dataset;
+    interactions.forEach((i) =>
+        users
+            .get(i.travelerId)
+            ?.purchases.push(experienceById.get(i.experienceId))
+    );
+
+    // As reservas feitas na tela entram no próximo treino.
+    currentUsers.forEach((current) => {
+        const known = users.get(current.id);
+        const ids = new Set(known?.purchases.map((p) => p.id));
+        const booked = current.purchases.filter((p) => !ids.has(p.id));
+        users.set(current.id, {
+            ...current,
+            purchases: [...(known?.purchases ?? []), ...booked],
+        });
+    });
+
+    return [...users.values()];
 }
 
-async function ensureBackend(requested = requestedBackend) {
-    environment = await selectBackend(tf, { order: BROWSER_ORDER, requested });
-    console.log("Backend TensorFlow.js:", environment);
-    return environment;
+function makeContext(products, users) {
+    const ages = users.map((u) => u.age);
+    const prices = products.map((p) => p.price);
+
+    const minAge = Math.min(...ages);
+    const maxAge = Math.max(...ages);
+    const minPrice = Math.min(...prices);
+    const maxPrice = Math.max(...prices);
+
+    const cities = [...new Set(products.map((p) => p.city))];
+    const categories = [...new Set(products.map((p) => p.category))];
+    const citiesIndex = Object.fromEntries(
+        cities.map((city, index) => [city, index])
+    );
+    const categoriesIndex = Object.fromEntries(
+        categories.map((category, index) => [category, index])
+    );
+
+    // Idade média de quem fez cada experiência (ajuda a personalizar)
+    const midAge = (minAge + maxAge) / 2;
+    const ageSums = {};
+    const ageCounts = {};
+    users.forEach((user) => {
+        user.purchases.forEach((p) => {
+            ageSums[p.id] = (ageSums[p.id] || 0) + user.age;
+            ageCounts[p.id] = (ageCounts[p.id] || 0) + 1;
+        });
+    });
+    const productAvgAgeNorm = Object.fromEntries(
+        products.map((product) => {
+            const avg = ageCounts[product.id]
+                ? ageSums[product.id] / ageCounts[product.id]
+                : midAge;
+            return [product.id, normalize(avg, minAge, maxAge)];
+        })
+    );
+
+    return {
+        products,
+        users,
+        citiesIndex,
+        categoriesIndex,
+        productAvgAgeNorm,
+        minAge,
+        maxAge,
+        minPrice,
+        maxPrice,
+        numCategories: categories.length,
+        numCities: cities.length,
+        // preço + idade + categorias + cidades
+        dimentions: 2 + categories.length + cities.length,
+    };
 }
 
-const progress = (value) => postMessage({ type: workerEvents.progressUpdate, progress: { progress: value } });
+const oneHotWeighted = (index, length, weight) =>
+    tf.oneHot(index, length).cast("float32").mul(weight);
 
-function disposeModels() {
-    const model = _globalCtx.models?.contextual.model;
-    if (model) {
-        model.optimizer?.dispose();
-        model.dispose();
+function encodeProduct(product, context) {
+    return tf.tidy(() => {
+        const price = tf.tensor1d([
+            normalize(product.price, context.minPrice, context.maxPrice) *
+                WEIGHTS.price,
+        ]);
+        const age = tf.tensor1d([
+            (context.productAvgAgeNorm[product.id] ?? 0.5) * WEIGHTS.age,
+        ]);
+        const category = oneHotWeighted(
+            context.categoriesIndex[product.category],
+            context.numCategories,
+            WEIGHTS.category
+        );
+        const city = oneHotWeighted(
+            context.citiesIndex[product.city],
+            context.numCities,
+            WEIGHTS.city
+        );
+
+        return tf.concat1d([price, age, category, city]);
+    });
+}
+
+// Interesses declarados pelo viajante, de 0 a 1 para cada categoria.
+function encodeInterests(user, context) {
+    const values = new Array(context.numCategories).fill(0);
+    for (const [category, level] of Object.entries(user.interests ?? {})) {
+        values[context.categoriesIndex[category]] = level * WEIGHTS.interest;
     }
-    _globalCtx = {};
+    return tf.tensor1d(values);
 }
 
-async function runTraining(data) {
-    const config = configFor(environment.backend);
-    const totalEpochs = config.collaborative.epochs + config.contextual.epochs;
-    let done = 0;
-    const epochs = [];
-    const start = performance.now();
-    const result = await trainModels({
-        tf,
-        dataset: data,
-        config,
-        onEpoch: (entry) => {
-            epochs.push(entry);
-            progress(Math.min(95, Math.round((++done / totalEpochs) * 95)));
-            postMessage({ type: workerEvents.trainingLog, ...entry });
+// Viajante = resumo do que ele fez + o que ele diz gostar.
+function encodeUser(user, context) {
+    return tf.tidy(() =>
+        tf
+            .concat1d([
+                encodeHistory(user, context),
+                encodeInterests(user, context),
+            ])
+            .reshape([1, context.dimentions + context.numCategories])
+    );
+}
+
+function encodeHistory(user, context) {
+    return tf.tidy(() => {
+        // Com histórico: o viajante é a média das experiências que fez.
+        if (user.purchases.length) {
+            return tf
+                .stack(
+                    user.purchases.map((product) =>
+                        encodeProduct(product, context)
+                    )
+                )
+                .mean(0);
+        }
+
+        // Sem histórico: só a idade é conhecida.
+        return tf.concat1d([
+            tf.zeros([1]), // preço é ignorado
+            tf.tensor1d([
+                normalize(user.age, context.minAge, context.maxAge) *
+                    WEIGHTS.age,
+            ]),
+            tf.zeros([context.numCategories]),
+            tf.zeros([context.numCities]),
+        ]);
+    });
+}
+
+const toArray = (tensor) => {
+    const values = Array.from(tensor.dataSync());
+    tensor.dispose();
+    return values;
+};
+
+/** Sorteia experiências que o viajante não fez, para servirem de exemplo negativo. */
+function sampleNotPurchased(products, purchasedIds, amount) {
+    const sample = new Set();
+    while (sample.size < amount) {
+        const product = products[Math.floor(Math.random() * products.length)];
+        if (!purchasedIds.has(product.id)) sample.add(product);
+    }
+    return [...sample];
+}
+
+function createTrainingData(context) {
+    const inputs = [];
+    const labels = [];
+    const vectorById = new Map(
+        context.productVectors.map((p) => [p.meta.id, p.vector])
+    );
+
+    context.users
+        .filter((u) => u.purchases.length)
+        .forEach((user) => {
+            const userVector = toArray(encodeUser(user, context));
+            const purchasedIds = new Set(user.purchases.map((p) => p.id));
+            const notPurchased = sampleNotPurchased(
+                context.products,
+                purchasedIds,
+                purchasedIds.size * NEGATIVES_PER_PURCHASE
+            );
+
+            const addPair = (id, label) => {
+                inputs.push([...userVector, ...vectorById.get(id)]);
+                labels.push(label);
+            };
+            purchasedIds.forEach((id) => addPair(id, 1));
+            notPurchased.forEach((product) => addPair(product.id, 0));
+        });
+
+    return {
+        xs: tf.tensor2d(inputs),
+        ys: tf.tensor2d(labels, [labels.length, 1]),
+        // viajante (histórico + interesses) + experiência
+        inputDimention: context.dimentions * 2 + context.numCategories,
+    };
+}
+
+async function configureNeuralNetAndTrain(trainData) {
+    const model = tf.sequential();
+    model.add(
+        tf.layers.dense({
+            inputShape: [trainData.inputDimention],
+            units: 256,
+            activation: "relu",
+        })
+    );
+    // Dropout desliga parte dos neurônios no treino, para a rede não decorar os dados.
+    model.add(tf.layers.dropout({ rate: 0.2 }));
+    model.add(tf.layers.dense({ units: 128, activation: "relu" }));
+    model.add(tf.layers.dense({ units: 64, activation: "relu" }));
+    model.add(tf.layers.dense({ units: 32, activation: "relu" }));
+    // Um neurônio com sigmoid: pontuação de recomendação entre 0 e 1.
+    model.add(tf.layers.dense({ units: 1, activation: "sigmoid" }));
+
+    model.compile({
+        optimizer: tf.train.adam(0.005),
+        loss: "binaryCrossentropy",
+        metrics: ["accuracy"],
+    });
+
+    const epochs = 100;
+    await model.fit(trainData.xs, trainData.ys, {
+        epochs,
+        batchSize: 32,
+        shuffle: true,
+        callbacks: {
+            onEpochEnd: (epoch, logs) => {
+                postMessage({
+                    type: workerEvents.trainingLog,
+                    epoch,
+                    loss: logs.loss,
+                    accuracy: logs.acc,
+                });
+                postMessage({
+                    type: workerEvents.progressUpdate,
+                    progress: {
+                        progress: Math.min(
+                            99,
+                            Math.round(((epoch + 1) / epochs) * 100)
+                        ),
+                    },
+                });
+            },
         },
     });
-    const trainingMs = Math.round(performance.now() - start);
 
-    const metrics = {};
-    for (const name of ALGORITHMS) {
-        const validation = await evaluateRatings(result.models[name], result.features, result.split.validation);
-        const test = await evaluateRatings(result.models[name], result.features, result.split.test);
-        metrics[name] = { validationRmse: validation.rmse, testRmse: test.rmse, testMae: test.mae };
-    }
-    const report = {
-        trainingMs,
-        epochs,
-        collaborativeEpochs: config.collaborative.epochs,
-        contextualEpochs: epochs.filter((e) => e.model === "contextual").length,
-        batchSize: config.contextual.batchSize,
-        metrics,
-        contextWeights: await result.models.contextual.contextWeights(),
-    };
-    return { ...result, report };
+    return model;
 }
 
-async function restore(data, state) {
-    const config = configFor(environment.backend);
-    const { split, features } = prepare(data, config);
-    const popularidade = new Popularity().fit({ features });
-    const conteudo = new ContentBased().fit({ features, train: split.train });
-    const colaborativa = new Collaborative(config.collaborative).restore(state.collaborative);
-    const contextual = new Contextual(config.contextual);
-    contextual.features = features;
-    contextual.tf = tf;
-    contextual.model = await loadContextualModel(tf);
-    const hibrida = new Hybrid({ collaborative: colaborativa, content: conteudo, features, alpha: config.hybrid.alpha });
-    return { split, features, models: { popularidade, colaborativa, conteudo, hibrida, contextual }, report: state.extra, restored: true };
-}
-
-async function trainModel({ force } = {}) {
-    if (training) return;
-    training = true;
-    try {
-        progress(1);
-        if (!environment) await ensureBackend();
-        const data = await loadDataset();
-        disposeModels();
-
-        const key = () => `${data.manifest.version}|${JSON.stringify(configFor(environment.backend))}`;
-        let result = null;
-        if (!force && !params.has("retreinar")) {
-            const state = await loadState(key()).catch(() => null);
-            if (state) result = await restore(data, state).catch(() => null);
-        }
-        if (!result) {
-            try {
-                result = await runTraining(data);
-            } catch (error) {
-                if (environment.processing !== "GPU") throw error;
-                // A GPU falhou durante o treino: repete em CPU e registra o motivo.
-                const failures = [...environment.failures, { backend: environment.backend, error: error.message }];
-                await ensureBackend("cpu");
-                environment = { ...environment, failures };
-                result = await runTraining(data);
-            }
-            await saveModels(key(), result.models, result.report).catch((error) => console.warn("Modelo não persistido:", error.message));
-        }
-
-        _globalCtx = result;
-        postMessage({
-            type: workerEvents.tfVisData,
-            data: {
-                environment,
-                algorithm,
-                restored: Boolean(result.restored),
-                dataset: data.manifest,
-                report: result.report,
-                tensors: tf.memory().numTensors,
-                offline: await fetchJson("/data/evaluation.json").catch(() => null),
-            },
-        });
-        progress(100);
-        postMessage({ type: workerEvents.trainingComplete });
-    } catch (error) {
-        console.error("Falha no treinamento:", error);
-        postMessage({ type: workerEvents.trainingLog, error: error.message });
-        progress(100);
-    } finally {
-        training = false;
-    }
-}
-
-async function recommend(user, ctx) {
-    if (!ctx.models) return;
-    const { features, models } = ctx;
-    const known = features.travelers.get(user.id);
-    // Viajante fora da base (cold start total): sem interesses declarados.
-    const traveler = known ?? {
-        id: user.id,
-        age: user.age,
-        tripPurpose: "ferias",
-        group: { adults: 1, children: 0, youngestChildAge: null },
-        budget: 500,
-        interests: {},
-        tolerances: { queues: 0.5, travel: 0.5, difficulty: 3 },
-        needsAccessibility: false,
-    };
-    const chosen = (user.purchases ?? []).map((p) => p.id);
-    const seen = new Set(chosen);
-    for (const it of dataset.interactions) if (it.travelerId === user.id) seen.add(it.experienceId);
-
-    // Sem histórico no treino, os modelos personalizados não têm sinal suficiente.
-    let used = algorithm;
-    if (!known && !features.users.has(user.id)) used = chosen.length ? "conteudo" : "popularidade";
-
-    const today = new Date();
-    const context = buildContext(traveler, { date: today.toISOString().slice(0, 10), month: today.getMonth() + 1 });
-    const ranked = await rankCandidates(models[used], {
-        features,
-        traveler,
-        context,
-        month: context.month,
-        exclude: seen,
-        extra: chosen,
-        limit: RECOMMENDATION_LIMIT,
+async function trainModel({ users }) {
+    postMessage({
+        type: workerEvents.progressUpdate,
+        progress: { progress: 1 },
     });
-    console.log(`Recomendação (${used}) para ${user.name}:`, ranked.slice(0, 10));
+    const products = await fetchJson("/data/experiences.json");
+    const trainingUsers = await loadTrainingUsers(products, users);
+
+    const context = makeContext(products, trainingUsers);
+    context.productVectors = products.map((product) => ({
+        meta: { ...product },
+        vector: toArray(encodeProduct(product, context)),
+    }));
+    _globalCtx = context;
+
+    const trainData = createTrainingData(context);
+    _model?.dispose();
+    _model = await configureNeuralNetAndTrain(trainData);
+    tf.dispose([trainData.xs, trainData.ys]);
 
     postMessage({
-        type: workerEvents.recommend,
-        user,
-        algorithm: used,
-        recommendations: ranked.map((r) => r.experience),
+        type: workerEvents.progressUpdate,
+        progress: { progress: 100 },
     });
+    postMessage({ type: workerEvents.trainingComplete });
+}
+
+function recommend({ user }) {
+    if (!_model) return;
+    const context = _globalCtx;
+
+    // 1. Codifica o viajante no mesmo formato usado no treino.
+    const userVector = toArray(encodeUser(user, context));
+
+    // 2. Um par (viajante, experiência) para cada experiência.
+    const inputs = context.productVectors.map(({ vector }) => [
+        ...userVector,
+        ...vector,
+    ]);
+
+    // 3. A rede dá uma pontuação de 0 a 1 para cada par.
+    const scores = tf.tidy(() =>
+        _model.predict(tf.tensor2d(inputs)).dataSync()
+    );
+
+    // 4. Quem decide a ordem é a rede.
+    const recommendations = context.productVectors
+        .map((item, index) => ({ ...item.meta, score: scores[index] }))
+        .sort((a, b) => b.score - a.score);
+
+    postMessage({ type: workerEvents.recommend, user, recommendations });
 }
 
 const handlers = {
     [workerEvents.trainModel]: trainModel,
-    [workerEvents.recommend]: (d) => recommend(d.user, _globalCtx),
+    [workerEvents.recommend]: recommend,
 };
 
 self.onmessage = (e) => {

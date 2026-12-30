@@ -1,75 +1,51 @@
 # TripSense - Intelligent Travel Recommendation System
 
-Um sistema inteligente de recomendação de experiências turísticas baseado em contexto,
-preferências e avaliações multicritério. Projeto acadêmico, com dados **sintéticos**.
+Sistema de recomendação de experiências turísticas com uma **rede neural** em TensorFlow.js.
+É a aplicação, em outro domínio, do exemplo de e-commerce do módulo 01 da pós-graduação em
+Engenharia de Software com IA Aplicada. Projeto acadêmico, com dados **sintéticos**.
 
 ## Como executar
 
 ```bash
 npm install
 npm start          # http://localhost:3000
-npm test           # testes automatizados
-npm run evaluate   # compara os algoritmos e grava docs/RESULTADOS.md
+npm test           # testes do gerador de dados
 npm run generate   # recria a massa de dados
 ```
 
-`npm run evaluate` aceita `--seeds=N`, `--backend=cpu` e `--tune` (seleção de parâmetros na
-validação). Com `--backend`, grava apenas `data/evaluation-<backend>.json`.
+O treino começa ao abrir a página. Depois, selecione um viajante e clique em **Recomendar**.
 
-Parâmetros na URL: `?backend=webgpu|webgl|cpu`, `?algoritmo=popularidade|colaborativa|conteudo|hibrida|contextual`
-e `?retreinar` (ignora o modelo salvo em IndexedDB).
+## Como o modelo decide
 
-## Arquitetura
+Todo o modelo está em [src/workers/modelTrainingWorker.js](src/workers/modelTrainingWorker.js).
 
-| Pasta | Responsabilidade |
-|---|---|
-| `src/domain` | categorias, critérios e finalidades |
-| `src/data` | gerador com semente |
-| `src/ml` | backend, divisão, atributos, restrições, modelos, métricas e persistência |
-| `src/workers` | treino e recomendação no navegador |
-| `src/controller`, `src/view`, `src/service` | interface (MVC com eventos) |
-| `scripts` | geração de dados e avaliação em Node |
+1. **Codificação:** cada experiência vira um vetor com preço e idade média normalizados, mais
+   categoria e cidade em one-hot, multiplicados pelos pesos (categoria 0,4, cidade 0,3,
+   preço 0,2 e idade 0,1).
+2. **Viajante:** média dos vetores das experiências que fez (sem histórico, só a idade), mais
+   os interesses declarados em cada categoria (peso 0,4).
+3. **Treino:** pares viajante × experiência, com rótulo 1 (fez) ou 0 (não fez).
+4. **Rede:** 256 → 128 → 64 → 32 (ReLU) → 1 (sigmoide), com dropout de 0,2 após a primeira
+   camada, `adam` 0,005, `binaryCrossentropy`, 100 épocas, lotes de 32.
+5. **Recomendação:** a rede pontua cada experiência e a lista é ordenada por essa nota.
 
-## Algoritmos
+## Diferenças em relação à aula
 
-- **popularidade:** referência não personalizada.
-- **colaborativa:** fatoração de matrizes com vieses.
-- **conteudo:** similaridade entre interesses/histórico e atributos.
-- **hibrida:** combinação das duas anteriores, ponderada pela quantidade de histórico.
-- **contextual** (padrão da interface): `tf.sequential()` com camadas densas ReLU de 256, 128,
-  64 e 32 neurônios (dropout nas duas primeiras) e saída sigmoide com a nota geral e os sete
-  critérios. Uma segunda camada softmax estima o peso de cada critério por contexto; ela serve
-  para interpretação e não altera a previsão.
+| Aula                             | TripSense                                                 |
+| -------------------------------- | --------------------------------------------------------- |
+| produto, cor                     | experiência, cidade                                       |
+| 128 → 64 → 32, `adam` 0,01       | 256 → 128 → 64 → 32 com dropout, `adam` 0,005             |
+| viajante = média das compras     | média das experiências + interesses                       |
+| todos os pares usuário × produto | 200 viajantes e 4 experiências não feitas para cada feita |
 
-O padrão da interface foi escolhido por usar contexto, não por ser superior em tudo: no
-ranking top-10, a popularidade é melhor nestes dados (veja [docs/RESULTADOS.md](docs/RESULTADOS.md)).
-
-## Ambiente verificado (30/12/2026)
-
-WSL2, Node 22, RTX 3090, Chrome no Windows.
-
-| Cenário | Backend | Treino no navegador |
-|---|---|---|
-| automático | webgpu (GPU) | cerca de 17 s |
-| `?backend=webgl` | webgl (GPU) | selecionado e identificado |
-| `?backend=cpu` | cpu | cerca de 96 s |
-| Chrome sem GPU | cpu (fallback automático) | cerca de 96 s |
-
-Em CPU o treino usa menos épocas e lotes maiores, por isso os erros diferem um pouco.
-No Node, o `tfjs-node` usa CPU nativa; `tfjs-node-gpu` exigiria CUDA 11.2 e cuDNN 8.1.
+A amostra existe porque o catálogo é grande demais para comparar todos os pares no navegador.
 
 ## Limitações
 
-- Os resultados refletem as hipóteses do gerador; não valem para viajantes reais.
-- Os modelos aprendem a prever **nota**, não a escolha: o ranking top-10 é fraco para todos os
-  personalizados. Próximo experimento: perda de ranqueamento com feedback implícito.
-- A relevância só existe para itens que o viajante escolheu no teste (viés de seleção).
-- A vantagem do contextual em RMSE vem em parte de receber atributos parecidos com os que o
-  gerador usa (preço sobre orçamento, afinidade com a finalidade).
-- Finalidade e grupo vêm do perfil: a interface não permite informá-los por viagem.
-- Na interface, o mês usado é o atual, e o viajante sem histórico recebe popularidade.
-- Reservas feitas na tela afetam conteúdo e a exclusão de itens, mas não retreinam os fatores
-  nem as estatísticas.
-- Não há interrupção do treinamento (o projeto original não oferecia).
-- Justificativas e notas por critério ficam nos dados; a tela não as exibe.
+- A precisão no gráfico começa perto de 80% porque 4 em cada 5 exemplos são negativos; ela
+  não mede a qualidade das recomendações, e não há conjunto de teste separado.
+- Experiências já feitas podem aparecer nas recomendações, como no exemplo da aula.
+- Orçamento, acessibilidade, idade mínima e disponibilidade não filtram as recomendações.
+- O modelo não é salvo: cada carregamento da página treina de novo (alguns minutos no
+  Chrome com WebGL).
 - TensorFlow.js e tfjs-vis vêm de CDN, então a aplicação precisa de internet.
