@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "seed": 42,
+  "counts": {
+    "experiences": 800,
+    "travelers": 2000,
+    "interactions": 20000
+  },
+  "categories": {
+    "guiado": 217,
+    "cultural": 190,
+    "descanso": 121,
+    "solo": 115,
+    "aventura": 113,
+    "romantico": 103,
+    "familia": 142,
+    "trabalho": 98,
+    "gastronomico": 140,
+    "religioso": 81,
+    "natureza": 182,
+    "esportivo": 67,
+    "luxo": 113,
+    "acessivel": 129,
+    "educacional": 181
+  },
+  "ratingDistribution": {
+    "1.0-1.9": 82,
+    "2.0-2.9": 1018,
+    "3.0-3.9": 6131,
+    "4.0-5.0": 12769
+  },
+  "criteriaMeans": {
+    "guia": 3.9,
+    "custoBeneficio": 3.85,
+    "infraestrutura": 3.84,
+    "roteiro": 3.76,
+    "filasLotacao": 3.36,
+    "seguranca": 3.76,
+    "organizacao": 3.72
+  },
+  "purposes": {
+    "lua_de_mel": 1473,
+    "aventura": 1499,
+    "ferias": 5167,
+    "cultural": 2168,
+    "gastronomica": 2056,
+    "solo": 2059,
+    "familia": 1504,
+    "trabalho": 2169,
+    "religiosa": 670,
+    "esportiva": 634,
+    "educacional": 601
+  },
+  "specialCases": {
+    "travelersWithoutInteractions": 52,
+    "travelersWithUpTo3": 449,
+    "experiencesWithUpTo3": 144,
+    "lateLaunchedExperiences": 32,
+    "conflictingPreferences": 154
+  },
+  "notice": "Dados sintéticos, destinados exclusivamente à experimentação acadêmica.",
+  "version": "a98ef9b60a3a"
+}

@@ -1,0 +1,1341 @@
+[
+  {
+    "id": 1,
+    "name": "Marina Barbosa (aventureiro)",
+    "age": 19,
+    "profile": "aventureiro",
+    "tripPurpose": "aventura",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 649,
+    "interests": {
+      "aventura": 0.96,
+      "natureza": 0.71,
+      "esportivo": 0.54
+    },
+    "tolerances": {
+      "queues": 0.58,
+      "travel": 0.45,
+      "difficulty": 4.6
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 28,
+        "name": "Noite de encontros entre mochileiros em Rio de Janeiro #28",
+        "category": "solo",
+        "price": 72,
+        "city": "Rio de Janeiro"
+      },
+      {
+        "id": 461,
+        "name": "Free walking tour em Buenos Aires #461",
+        "category": "solo",
+        "price": 55,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 82,
+        "name": "Expedição de ecoturismo em Paraty #82",
+        "category": "aventura",
+        "price": 146,
+        "city": "Paraty"
+      },
+      {
+        "id": 767,
+        "name": "Retiro de bem-estar em Brasília #767",
+        "category": "descanso",
+        "price": 484,
+        "city": "Brasília"
+      },
+      {
+        "id": 731,
+        "name": "Flutuação em águas cristalinas em Kyoto #731",
+        "category": "natureza",
+        "price": 372,
+        "city": "Kyoto"
+      },
+      {
+        "id": 745,
+        "name": "Roteiro pelo centro histórico em Rio de Janeiro #745",
+        "category": "cultural",
+        "price": 243,
+        "city": "Rio de Janeiro"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "name": "Lucas Almeida (conforto)",
+    "age": 58,
+    "profile": "conforto",
+    "tripPurpose": "ferias",
+    "group": {
+      "adults": 2,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 1703,
+    "interests": {
+      "luxo": 1.06,
+      "descanso": 0.84,
+      "romantico": 0.49
+    },
+    "tolerances": {
+      "queues": 0.12,
+      "travel": 0.11,
+      "difficulty": 1.8
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 686,
+        "name": "Passeio por parque nacional em São Paulo #686",
+        "category": "natureza",
+        "price": 185,
+        "city": "São Paulo"
+      },
+      {
+        "id": 570,
+        "name": "Refúgio de praia e descanso em Lisboa #570",
+        "category": "descanso",
+        "price": 542,
+        "city": "Lisboa"
+      },
+      {
+        "id": 3,
+        "name": "Retiro de bem-estar em Santiago de Compostela #3",
+        "category": "descanso",
+        "price": 1036,
+        "city": "Santiago de Compostela"
+      },
+      {
+        "id": 720,
+        "name": "Networking e café de negócios em Kyoto #720",
+        "category": "trabalho",
+        "price": 252,
+        "city": "Kyoto"
+      },
+      {
+        "id": 238,
+        "name": "Free walking tour em Paraty #238",
+        "category": "solo",
+        "price": 106,
+        "city": "Paraty"
+      },
+      {
+        "id": 97,
+        "name": "Experiência premium privativa em Buenos Aires #97",
+        "category": "luxo",
+        "price": 903,
+        "city": "Buenos Aires"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "name": "Henrique Almeida (economico)",
+    "age": 51,
+    "profile": "economico",
+    "tripPurpose": "ferias",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 158,
+    "interests": {
+      "cultural": 0.87,
+      "solo": 0.88,
+      "natureza": 0.6,
+      "gastronomico": 0.52
+    },
+    "tolerances": {
+      "queues": 0.83,
+      "travel": 0.26,
+      "difficulty": 2.4
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 336,
+        "name": "Passeio por parque nacional em Fortaleza #336",
+        "category": "natureza",
+        "price": 138,
+        "city": "Fortaleza"
+      },
+      {
+        "id": 725,
+        "name": "Flutuação em águas cristalinas em Buenos Aires #725",
+        "category": "natureza",
+        "price": 142,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 167,
+        "name": "Free walking tour em Fortaleza #167",
+        "category": "solo",
+        "price": 54,
+        "city": "Fortaleza"
+      },
+      {
+        "id": 545,
+        "name": "Clínica de surfe em Salvador #545",
+        "category": "esportivo",
+        "price": 139,
+        "city": "Salvador"
+      },
+      {
+        "id": 224,
+        "name": "Imersão educativa em comunidade em Aparecida #224",
+        "category": "educacional",
+        "price": 76,
+        "city": "Aparecida"
+      },
+      {
+        "id": 466,
+        "name": "Imersão para viajantes solo em Buenos Aires #466",
+        "category": "solo",
+        "price": 85,
+        "city": "Buenos Aires"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "name": "Sofia Souza (casal romantico)",
+    "age": 36,
+    "profile": "casal_romantico",
+    "tripPurpose": "lua_de_mel",
+    "group": {
+      "adults": 2,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 1940,
+    "interests": {
+      "romantico": 1,
+      "gastronomico": 0.83,
+      "descanso": 0.61,
+      "trabalho": 0.37,
+      "educacional": 0.27
+    },
+    "tolerances": {
+      "queues": 0.19,
+      "travel": 0.71,
+      "difficulty": 3
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 610,
+        "name": "Visita inclusiva mediada em Buenos Aires #610",
+        "category": "acessivel",
+        "price": 74,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 366,
+        "name": "Passeio de barco ao pôr do sol em Fernando de Noronha #366",
+        "category": "romantico",
+        "price": 1762,
+        "city": "Fernando de Noronha"
+      },
+      {
+        "id": 557,
+        "name": "Refúgio de praia e descanso em Rio de Janeiro #557",
+        "category": "descanso",
+        "price": 733,
+        "city": "Rio de Janeiro"
+      },
+      {
+        "id": 753,
+        "name": "Retiro de bem-estar em Ouro Preto #753",
+        "category": "descanso",
+        "price": 231,
+        "city": "Ouro Preto"
+      },
+      {
+        "id": 432,
+        "name": "Jantar à luz de velas em Aparecida #432",
+        "category": "romantico",
+        "price": 301,
+        "city": "Aparecida"
+      },
+      {
+        "id": 221,
+        "name": "Fazendinha interativa em Fortaleza #221",
+        "category": "familia",
+        "price": 115,
+        "city": "Fortaleza"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "name": "Isabela Ferreira (familia criancas)",
+    "age": 28,
+    "profile": "familia_criancas",
+    "tripPurpose": "familia",
+    "group": {
+      "adults": 2,
+      "children": 2,
+      "youngestChildAge": 10
+    },
+    "budget": 524,
+    "interests": {
+      "familia": 1.06,
+      "educacional": 0.74,
+      "natureza": 0.57,
+      "guiado": 0.51,
+      "aventura": 0.27
+    },
+    "tolerances": {
+      "queues": 0.22,
+      "travel": 0.68,
+      "difficulty": 2.2
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 735,
+        "name": "Retiro de bem-estar em Aparecida #735",
+        "category": "descanso",
+        "price": 195,
+        "city": "Aparecida"
+      },
+      {
+        "id": 640,
+        "name": "Aventura em família no aquário em São Paulo #640",
+        "category": "familia",
+        "price": 129,
+        "city": "São Paulo"
+      },
+      {
+        "id": 469,
+        "name": "Dia em parque temático em Kyoto #469",
+        "category": "familia",
+        "price": 237,
+        "city": "Kyoto"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "name": "Vitória Oliveira (viajante solo)",
+    "age": 62,
+    "profile": "viajante_solo",
+    "tripPurpose": "solo",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 407,
+    "interests": {
+      "solo": 1.02,
+      "aventura": 0.81,
+      "gastronomico": 0.66,
+      "familia": 0.52
+    },
+    "tolerances": {
+      "queues": 0.62,
+      "travel": 0.98,
+      "difficulty": 3.5
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 793,
+        "name": "Imersão educativa em comunidade em Kyoto #793",
+        "category": "educacional",
+        "price": 178,
+        "city": "Kyoto"
+      },
+      {
+        "id": 207,
+        "name": "Rafting e tirolesa em Paraty #207",
+        "category": "aventura",
+        "price": 208,
+        "city": "Paraty"
+      },
+      {
+        "id": 466,
+        "name": "Imersão para viajantes solo em Buenos Aires #466",
+        "category": "solo",
+        "price": 85,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 66,
+        "name": "Visita comentada aos cartões-postais em Foz do Iguaçu #66",
+        "category": "guiado",
+        "price": 71,
+        "city": "Foz do Iguaçu"
+      },
+      {
+        "id": 624,
+        "name": "Free walking tour em Cidade do Cabo #624",
+        "category": "solo",
+        "price": 97,
+        "city": "Cidade do Cabo"
+      },
+      {
+        "id": 59,
+        "name": "Rafting e tirolesa em Cidade do México #59",
+        "category": "aventura",
+        "price": 216,
+        "city": "Cidade do México"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "name": "Henrique Santos (negocios)",
+    "age": 29,
+    "profile": "negocios",
+    "tripPurpose": "trabalho",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 1279,
+    "interests": {
+      "trabalho": 1.04,
+      "gastronomico": 0.87,
+      "cultural": 0.56
+    },
+    "tolerances": {
+      "queues": 0.08,
+      "travel": 0.2,
+      "difficulty": 1.4
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 720,
+        "name": "Networking e café de negócios em Kyoto #720",
+        "category": "trabalho",
+        "price": 252,
+        "city": "Kyoto"
+      },
+      {
+        "id": 158,
+        "name": "Degustação em produtores em Bonito #158",
+        "category": "gastronomico",
+        "price": 271,
+        "city": "Bonito"
+      },
+      {
+        "id": 555,
+        "name": "Rota de sabores locais em Brasília #555",
+        "category": "gastronomico",
+        "price": 334,
+        "city": "Brasília"
+      },
+      {
+        "id": 53,
+        "name": "Rota de sabores locais em Cusco #53",
+        "category": "gastronomico",
+        "price": 404,
+        "city": "Cusco"
+      },
+      {
+        "id": 755,
+        "name": "Alta gastronomia com anfitrião em Cusco #755",
+        "category": "luxo",
+        "price": 938,
+        "city": "Cusco"
+      },
+      {
+        "id": 662,
+        "name": "Tour guiado pelos ícones em Queenstown #662",
+        "category": "guiado",
+        "price": 272,
+        "city": "Queenstown"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "name": "Eduarda Ferreira (cultural historia)",
+    "age": 66,
+    "profile": "cultural_historia",
+    "tripPurpose": "cultural",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 704,
+    "interests": {
+      "cultural": 1.06,
+      "guiado": 0.73,
+      "religioso": 0.53
+    },
+    "tolerances": {
+      "queues": 0.62,
+      "travel": 0.31,
+      "difficulty": 2.3
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 670,
+        "name": "Rota de sabores locais em Fortaleza #670",
+        "category": "gastronomico",
+        "price": 221,
+        "city": "Fortaleza"
+      },
+      {
+        "id": 89,
+        "name": "Imersão para viajantes solo em Brasília #89",
+        "category": "solo",
+        "price": 44,
+        "city": "Brasília"
+      },
+      {
+        "id": 756,
+        "name": "Peregrinação ao santuário em Recife #756",
+        "category": "religioso",
+        "price": 96,
+        "city": "Recife"
+      },
+      {
+        "id": 303,
+        "name": "Aula de culinária regional em Recife #303",
+        "category": "gastronomico",
+        "price": 212,
+        "city": "Recife"
+      },
+      {
+        "id": 531,
+        "name": "Peregrinação ao santuário em Lençóis #531",
+        "category": "religioso",
+        "price": 31,
+        "city": "Lençóis"
+      },
+      {
+        "id": 610,
+        "name": "Visita inclusiva mediada em Buenos Aires #610",
+        "category": "acessivel",
+        "price": 74,
+        "city": "Buenos Aires"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "name": "Patrícia Melo (gastronomia)",
+    "age": 21,
+    "profile": "gastronomia",
+    "tripPurpose": "gastronomica",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 1050,
+    "interests": {
+      "gastronomico": 1,
+      "cultural": 0.85,
+      "romantico": 0.57
+    },
+    "tolerances": {
+      "queues": 0.42,
+      "travel": 0.91,
+      "difficulty": 2
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 610,
+        "name": "Visita inclusiva mediada em Buenos Aires #610",
+        "category": "acessivel",
+        "price": 74,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 28,
+        "name": "Noite de encontros entre mochileiros em Rio de Janeiro #28",
+        "category": "solo",
+        "price": 72,
+        "city": "Rio de Janeiro"
+      },
+      {
+        "id": 89,
+        "name": "Imersão para viajantes solo em Brasília #89",
+        "category": "solo",
+        "price": 44,
+        "city": "Brasília"
+      },
+      {
+        "id": 61,
+        "name": "Free walking tour em Santiago de Compostela #61",
+        "category": "solo",
+        "price": 121,
+        "city": "Santiago de Compostela"
+      },
+      {
+        "id": 344,
+        "name": "Degustação em produtores em Santiago #344",
+        "category": "gastronomico",
+        "price": 247,
+        "city": "Santiago"
+      },
+      {
+        "id": 346,
+        "name": "Rota de sabores locais em Foz do Iguaçu #346",
+        "category": "gastronomico",
+        "price": 219,
+        "city": "Foz do Iguaçu"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "name": "Lucas Melo (acessibilidade)",
+    "age": 35,
+    "profile": "acessibilidade",
+    "tripPurpose": "ferias",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 482,
+    "interests": {
+      "acessivel": 0.95,
+      "cultural": 0.82,
+      "natureza": 0.61,
+      "familia": 0.47
+    },
+    "tolerances": {
+      "queues": 0.18,
+      "travel": 0.66,
+      "difficulty": 1.3
+    },
+    "needsAccessibility": true,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 458,
+        "name": "Jantar à luz de velas em Recife #458",
+        "category": "romantico",
+        "price": 259,
+        "city": "Recife"
+      },
+      {
+        "id": 662,
+        "name": "Tour guiado pelos ícones em Queenstown #662",
+        "category": "guiado",
+        "price": 272,
+        "city": "Queenstown"
+      },
+      {
+        "id": 89,
+        "name": "Imersão para viajantes solo em Brasília #89",
+        "category": "solo",
+        "price": 44,
+        "city": "Brasília"
+      },
+      {
+        "id": 646,
+        "name": "Caminhada pelo patrimônio colonial em Florianópolis #646",
+        "category": "cultural",
+        "price": 139,
+        "city": "Florianópolis"
+      },
+      {
+        "id": 613,
+        "name": "Passeio panorâmico com guia em Kyoto #613",
+        "category": "guiado",
+        "price": 172,
+        "city": "Kyoto"
+      },
+      {
+        "id": 7,
+        "name": "Dia em parque temático em Cidade do México #7",
+        "category": "familia",
+        "price": 214,
+        "city": "Cidade do México"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "name": "Camila Teixeira (aventureiro)",
+    "age": 28,
+    "profile": "aventureiro",
+    "tripPurpose": "aventura",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 644,
+    "interests": {
+      "aventura": 1.03,
+      "natureza": 0.76,
+      "esportivo": 0.68
+    },
+    "tolerances": {
+      "queues": 0.49,
+      "travel": 0.34,
+      "difficulty": 5
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 244,
+        "name": "Free walking tour em Santiago #244",
+        "category": "solo",
+        "price": 84,
+        "city": "Santiago"
+      },
+      {
+        "id": 749,
+        "name": "Trilha e rapel em Ouro Preto #749",
+        "category": "aventura",
+        "price": 215,
+        "city": "Ouro Preto"
+      },
+      {
+        "id": 35,
+        "name": "Visita a estádio e jogo em Santiago de Compostela #35",
+        "category": "esportivo",
+        "price": 414,
+        "city": "Santiago de Compostela"
+      },
+      {
+        "id": 666,
+        "name": "Cicloturismo em Fernando de Noronha #666",
+        "category": "esportivo",
+        "price": 346,
+        "city": "Fernando de Noronha"
+      },
+      {
+        "id": 91,
+        "name": "Cicloturismo em Buenos Aires #91",
+        "category": "esportivo",
+        "price": 197,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 721,
+        "name": "Fazendinha interativa em Belém #721",
+        "category": "familia",
+        "price": 157,
+        "city": "Belém"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "name": "Sofia Ferreira (conforto)",
+    "age": 33,
+    "profile": "conforto",
+    "tripPurpose": "ferias",
+    "group": {
+      "adults": 2,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 1670,
+    "interests": {
+      "luxo": 0.99,
+      "descanso": 0.77,
+      "romantico": 0.47,
+      "guiado": 0.43,
+      "solo": 0.42
+    },
+    "tolerances": {
+      "queues": 0.11,
+      "travel": 0.24,
+      "difficulty": 2.2
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 123,
+        "name": "Alta gastronomia com anfitrião em Recife #123",
+        "category": "luxo",
+        "price": 712,
+        "city": "Recife"
+      },
+      {
+        "id": 557,
+        "name": "Refúgio de praia e descanso em Rio de Janeiro #557",
+        "category": "descanso",
+        "price": 733,
+        "city": "Rio de Janeiro"
+      },
+      {
+        "id": 1,
+        "name": "Passeio panorâmico com guia em Belo Horizonte #1",
+        "category": "guiado",
+        "price": 112,
+        "city": "Belo Horizonte"
+      },
+      {
+        "id": 60,
+        "name": "Retiro de bem-estar em Aparecida #60",
+        "category": "descanso",
+        "price": 490,
+        "city": "Aparecida"
+      },
+      {
+        "id": 546,
+        "name": "City tour express executivo em Florianópolis #546",
+        "category": "trabalho",
+        "price": 312,
+        "city": "Florianópolis"
+      },
+      {
+        "id": 303,
+        "name": "Aula de culinária regional em Recife #303",
+        "category": "gastronomico",
+        "price": 212,
+        "city": "Recife"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "name": "Felipe Lima (economico)",
+    "age": 63,
+    "profile": "economico",
+    "tripPurpose": "ferias",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 505,
+    "interests": {
+      "cultural": 0.96,
+      "solo": 0.73,
+      "natureza": 0.68,
+      "romantico": 0.38
+    },
+    "tolerances": {
+      "queues": 0.73,
+      "travel": 0.52,
+      "difficulty": 2.8
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 565,
+        "name": "Passeio panorâmico com guia em São Paulo #565",
+        "category": "guiado",
+        "price": 234,
+        "city": "São Paulo"
+      },
+      {
+        "id": 725,
+        "name": "Flutuação em águas cristalinas em Buenos Aires #725",
+        "category": "natureza",
+        "price": 142,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 232,
+        "name": "Rafting e tirolesa em Queenstown #232",
+        "category": "aventura",
+        "price": 459,
+        "city": "Queenstown"
+      },
+      {
+        "id": 190,
+        "name": "Rafting e tirolesa em Roma #190",
+        "category": "aventura",
+        "price": 307,
+        "city": "Roma"
+      },
+      {
+        "id": 311,
+        "name": "Aventura em família no aquário em Brasília #311",
+        "category": "familia",
+        "price": 116,
+        "city": "Brasília"
+      },
+      {
+        "id": 139,
+        "name": "Aventura em família no aquário em Paris #139",
+        "category": "familia",
+        "price": 468,
+        "city": "Paris"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "name": "Eduarda Freire (casal romantico)",
+    "age": 37,
+    "profile": "casal_romantico",
+    "tripPurpose": "lua_de_mel",
+    "group": {
+      "adults": 2,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 1974,
+    "interests": {
+      "romantico": 0.98,
+      "gastronomico": 0.79,
+      "descanso": 0.57
+    },
+    "tolerances": {
+      "queues": 0.33,
+      "travel": 0.85,
+      "difficulty": 2.6
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 79,
+        "name": "Aula de culinária regional em Paraty #79",
+        "category": "gastronomico",
+        "price": 356,
+        "city": "Paraty"
+      },
+      {
+        "id": 13,
+        "name": "Sobrevoo de helicóptero em Cidade do Cabo #13",
+        "category": "luxo",
+        "price": 1357,
+        "city": "Cidade do Cabo"
+      },
+      {
+        "id": 6,
+        "name": "Escapada a dois em Aparecida #6",
+        "category": "romantico",
+        "price": 599,
+        "city": "Aparecida"
+      },
+      {
+        "id": 554,
+        "name": "Jantar à luz de velas em Kyoto #554",
+        "category": "romantico",
+        "price": 470,
+        "city": "Kyoto"
+      },
+      {
+        "id": 41,
+        "name": "Roteiro pelo centro histórico em Lençóis #41",
+        "category": "cultural",
+        "price": 43,
+        "city": "Lençóis"
+      },
+      {
+        "id": 649,
+        "name": "Refúgio de praia e descanso em Kyoto #649",
+        "category": "descanso",
+        "price": 423,
+        "city": "Kyoto"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "name": "Rafael Dias (familia criancas)",
+    "age": 36,
+    "profile": "familia_criancas",
+    "tripPurpose": "familia",
+    "group": {
+      "adults": 2,
+      "children": 1,
+      "youngestChildAge": 6
+    },
+    "budget": 528,
+    "interests": {
+      "familia": 0.95,
+      "educacional": 0.89,
+      "natureza": 0.65
+    },
+    "tolerances": {
+      "queues": 0.29,
+      "travel": 0.13,
+      "difficulty": 1.3
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 168,
+        "name": "Roteiro sensorial acessível em Rio de Janeiro #168",
+        "category": "acessivel",
+        "price": 72,
+        "city": "Rio de Janeiro"
+      },
+      {
+        "id": 491,
+        "name": "Visita técnica a centro de pesquisa em Rio de Janeiro #491",
+        "category": "educacional",
+        "price": 127,
+        "city": "Rio de Janeiro"
+      },
+      {
+        "id": 296,
+        "name": "Clínica de surfe em Recife #296",
+        "category": "esportivo",
+        "price": 152,
+        "city": "Recife"
+      },
+      {
+        "id": 628,
+        "name": "Imersão educativa em comunidade em Fernando de Noronha #628",
+        "category": "educacional",
+        "price": 134,
+        "city": "Fernando de Noronha"
+      },
+      {
+        "id": 181,
+        "name": "Oficina de ciência e história em Cidade do México #181",
+        "category": "educacional",
+        "price": 75,
+        "city": "Cidade do México"
+      },
+      {
+        "id": 443,
+        "name": "Fazendinha interativa em Cusco #443",
+        "category": "familia",
+        "price": 230,
+        "city": "Cusco"
+      }
+    ]
+  },
+  {
+    "id": 16,
+    "name": "Gabriela Gomes (viajante solo)",
+    "age": 67,
+    "profile": "viajante_solo",
+    "tripPurpose": "solo",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 440,
+    "interests": {
+      "solo": 1.01,
+      "aventura": 0.88,
+      "gastronomico": 0.67,
+      "romantico": 0.33,
+      "guiado": 0.47
+    },
+    "tolerances": {
+      "queues": 0.67,
+      "travel": 0.46,
+      "difficulty": 3.5
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 596,
+        "name": "Free walking tour em Juazeiro do Norte #596",
+        "category": "solo",
+        "price": 27,
+        "city": "Juazeiro do Norte"
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "name": "Marcos Dias (negocios)",
+    "age": 35,
+    "profile": "negocios",
+    "tripPurpose": "trabalho",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 309,
+    "interests": {
+      "trabalho": 1.05,
+      "gastronomico": 0.84,
+      "cultural": 0.57
+    },
+    "tolerances": {
+      "queues": 0.25,
+      "travel": 0.4,
+      "difficulty": 2.7
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 471,
+        "name": "Networking e café de negócios em Foz do Iguaçu #471",
+        "category": "trabalho",
+        "price": 184,
+        "city": "Foz do Iguaçu"
+      },
+      {
+        "id": 760,
+        "name": "Noite de encontros entre mochileiros em Roma #760",
+        "category": "solo",
+        "price": 121,
+        "city": "Roma"
+      },
+      {
+        "id": 303,
+        "name": "Aula de culinária regional em Recife #303",
+        "category": "gastronomico",
+        "price": 212,
+        "city": "Recife"
+      },
+      {
+        "id": 610,
+        "name": "Visita inclusiva mediada em Buenos Aires #610",
+        "category": "acessivel",
+        "price": 74,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 89,
+        "name": "Imersão para viajantes solo em Brasília #89",
+        "category": "solo",
+        "price": 44,
+        "city": "Brasília"
+      },
+      {
+        "id": 346,
+        "name": "Rota de sabores locais em Foz do Iguaçu #346",
+        "category": "gastronomico",
+        "price": 219,
+        "city": "Foz do Iguaçu"
+      }
+    ]
+  },
+  {
+    "id": 18,
+    "name": "Diego Santos (cultural historia)",
+    "age": 47,
+    "profile": "cultural_historia",
+    "tripPurpose": "cultural",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 953,
+    "interests": {
+      "cultural": 1.1,
+      "guiado": 0.71,
+      "religioso": 0.65
+    },
+    "tolerances": {
+      "queues": 0.41,
+      "travel": 0.99,
+      "difficulty": 2.7
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 271,
+        "name": "Caminho de fé em Cidade do Cabo #271",
+        "category": "religioso",
+        "price": 59,
+        "city": "Cidade do Cabo"
+      },
+      {
+        "id": 610,
+        "name": "Visita inclusiva mediada em Buenos Aires #610",
+        "category": "acessivel",
+        "price": 74,
+        "city": "Buenos Aires"
+      },
+      {
+        "id": 278,
+        "name": "Caminho de fé em Belém #278",
+        "category": "religioso",
+        "price": 45,
+        "city": "Belém"
+      },
+      {
+        "id": 745,
+        "name": "Roteiro pelo centro histórico em Rio de Janeiro #745",
+        "category": "cultural",
+        "price": 243,
+        "city": "Rio de Janeiro"
+      },
+      {
+        "id": 595,
+        "name": "Free walking tour em Manaus #595",
+        "category": "solo",
+        "price": 48,
+        "city": "Manaus"
+      },
+      {
+        "id": 741,
+        "name": "Visita comentada aos cartões-postais em Manaus #741",
+        "category": "guiado",
+        "price": 257,
+        "city": "Manaus"
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "name": "Caio Nunes (gastronomia)",
+    "age": 33,
+    "profile": "gastronomia",
+    "tripPurpose": "gastronomica",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 535,
+    "interests": {
+      "gastronomico": 0.91,
+      "cultural": 0.82,
+      "romantico": 0.65,
+      "esportivo": 0.44
+    },
+    "tolerances": {
+      "queues": 0.6,
+      "travel": 0.59,
+      "difficulty": 2.5
+    },
+    "needsAccessibility": false,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 89,
+        "name": "Imersão para viajantes solo em Brasília #89",
+        "category": "solo",
+        "price": 44,
+        "city": "Brasília"
+      },
+      {
+        "id": 49,
+        "name": "Visita a estádio e jogo em Santiago #49",
+        "category": "esportivo",
+        "price": 150,
+        "city": "Santiago"
+      },
+      {
+        "id": 435,
+        "name": "Coworking com vista e visita rápida em Florianópolis #435",
+        "category": "trabalho",
+        "price": 156,
+        "city": "Florianópolis"
+      },
+      {
+        "id": 229,
+        "name": "City tour express executivo em Cusco #229",
+        "category": "trabalho",
+        "price": 98,
+        "city": "Cusco"
+      },
+      {
+        "id": 158,
+        "name": "Degustação em produtores em Bonito #158",
+        "category": "gastronomico",
+        "price": 271,
+        "city": "Bonito"
+      },
+      {
+        "id": 662,
+        "name": "Tour guiado pelos ícones em Queenstown #662",
+        "category": "guiado",
+        "price": 272,
+        "city": "Queenstown"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "name": "Henrique Barbosa (acessibilidade)",
+    "age": 48,
+    "profile": "acessibilidade",
+    "tripPurpose": "ferias",
+    "group": {
+      "adults": 1,
+      "children": 0,
+      "youngestChildAge": null
+    },
+    "budget": 578,
+    "interests": {
+      "acessivel": 0.97,
+      "cultural": 0.83,
+      "natureza": 0.59,
+      "esportivo": 0.55,
+      "solo": 0.56
+    },
+    "tolerances": {
+      "queues": 0.35,
+      "travel": 0.28,
+      "difficulty": 1.3
+    },
+    "needsAccessibility": true,
+    "conflict": null,
+    "purchases": [
+      {
+        "id": 359,
+        "name": "Aventura em família no aquário em Bonito #359",
+        "category": "familia",
+        "price": 178,
+        "city": "Bonito"
+      },
+      {
+        "id": 713,
+        "name": "Roteiro sensorial acessível em Juazeiro do Norte #713",
+        "category": "acessivel",
+        "price": 90,
+        "city": "Juazeiro do Norte"
+      },
+      {
+        "id": 482,
+        "name": "Visita inclusiva mediada em Paris #482",
+        "category": "acessivel",
+        "price": 242,
+        "city": "Paris"
+      },
+      {
+        "id": 643,
+        "name": "Roteiro sensorial acessível em Kyoto #643",
+        "category": "acessivel",
+        "price": 227,
+        "city": "Kyoto"
+      },
+      {
+        "id": 492,
+        "name": "Circuito de museus em Ouro Preto #492",
+        "category": "cultural",
+        "price": 130,
+        "city": "Ouro Preto"
+      },
+      {
+        "id": 10,
+        "name": "Caminho de fé em Queenstown #10",
+        "category": "religioso",
+        "price": 98,
+        "city": "Queenstown"
+      }
+    ]
+  }
+]

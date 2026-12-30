@@ -1,0 +1,24 @@
+{
+    "name": "tripsense",
+    "version": "1.0.0",
+    "description": "TripSense - Intelligent Travel Recommendation System. Um sistema inteligente de recomendação de experiências turísticas baseado em contexto, preferências e avaliações multicritério.",
+    "type": "module",
+    "scripts": {
+        "start": "browser-sync -w . --server --files 'index.html, data/*.json, src/**/*.js' --port 3000",
+        "generate": "node scripts/generate-data.js",
+        "evaluate": "node scripts/evaluate.js",
+        "test": "node --test"
+    },
+    "keywords": [
+        "turismo",
+        "tensorflow",
+        "recomendacao",
+        "javascript"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {
+        "@tensorflow/tfjs-node": "^4.22.0",
+        "browser-sync": "^3.0.4"
+    }
+}
